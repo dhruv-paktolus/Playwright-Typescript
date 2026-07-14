@@ -1,11 +1,11 @@
 import { Page } from "@playwright/test";
+import { BasePage } from './basePage';
 
+export class detailReport extends BasePage {
 
-
-
-export class detailReport {
-
-    constructor(private page: Page) { }
+    constructor(page: Page) {
+        super(page);
+    }
 
     async openReport() {
 
@@ -39,8 +39,6 @@ export class detailReport {
         // Dropdown close
         await this.page.keyboard.press('Escape');
 
-
-
     }
 
     async clearClientFilter() {
@@ -72,61 +70,21 @@ export class detailReport {
             await this.page.waitForTimeout(1000);
         }
 
-        await this.page.getByText('Client Name').click();
+        await this.page.getByRole('combobox').filter({ hasText: 'Client Name' }).click();
 
         await this.page.getByPlaceholder('Search Client...').fill(client);
 
         await this.page.getByRole('option', { name: client }).first().click();
 
+        // Dropdown close
+        await this.page.keyboard.press('Escape');
+
         console.log(`Client Selected : ${client}`);
     }
 
-
-    async clearProjectsFilter() {
-
-        const clearIcons = this.page.getByTestId('clear-icon');
-
-        const count = await clearIcons.count();
-
-        console.log('Clear Icons Count:', count);
-
-        if (count > 1) {
-
-            // Client filter ka cross button
-            await clearIcons.nth(1).click();
-
-            console.log('Client Filter Cleared');
-
-            await this.page.waitForTimeout(1000);
-        }
+    async downloaddetailReport(): Promise<string> {
+        return await this.downloadCSV();
     }
-
-    async selectProjectFilter(project: string) {
-
-    const projectFilter = this.page
-        .getByRole('combobox')
-        .filter({ hasText: 'Projects' });
-
-    await projectFilter.click();
-
-    const searchProject = this.page.getByPlaceholder('Search Project...');
-
-    await searchProject.waitFor({ state: 'visible' });
-
-    await searchProject.fill(project);
-
-    await this.page.getByRole('option', {
-        name: project,
-        exact: true
-    }).first().click();
-
-    // Dropdown close
-    await this.page.keyboard.press('Escape');
-
-    console.log(`Project Selected : ${project}`);
-}
-
-
 
 }
 

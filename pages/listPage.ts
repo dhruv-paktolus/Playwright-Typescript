@@ -1,0 +1,187 @@
+import { Page } from "@playwright/test";
+import { BasePage } from './basePage';
+
+export class listPage extends BasePage {
+
+    constructor(page: Page) {
+        super(page);
+    }
+
+    async openProject() {
+
+        // Sidebar toggle
+        await this.page.getByRole('button').nth(4).click();
+
+        await this.page.getByRole('button', { name: 'Projects' }).click();
+
+        await this.page.getByRole('link', { name: 'List' }).click();
+
+        await this.page.waitForTimeout(4000);
+
+        await this.page.getByRole('complementary').getByRole('button').filter({ hasText: /^$/ }).click();
+
+        await this.page.waitForTimeout(6000);
+
+    }
+
+    async clearFilter(testId: string) {
+
+        const clearIcon = this.page
+            .getByTestId(testId)
+            .locator('[data-testid="clear-icon"]');
+
+        if (await clearIcon.count() > 0) {
+
+            await clearIcon.click();
+
+            console.log(`${testId} Cleared`);
+
+            await this.page.waitForTimeout(1000);
+
+        } else {
+
+            console.log(`${testId} Already Empty`);
+        }
+    }
+
+
+    async selectClientFilter(client: string) {
+        const chipButton = this.page.locator(`div[title="${client}"] button`);
+
+        if (await chipButton.isVisible()) {
+            await chipButton.click();
+            console.log(`${client} Removed`);
+            await this.page.waitForTimeout(1000);
+        }
+
+        await this.page.getByRole('combobox').filter({ hasText: 'Client Name' }).click();
+
+        await this.page.getByPlaceholder('Search Client...').fill(client);
+
+        await this.page.getByRole('option', { name: client }).first().click();
+
+        // Dropdown close
+        await this.page.keyboard.press('Escape');
+
+        console.log(`Client Selected : ${client}`);
+    }
+
+    async openEdit() {
+
+        // Edit button
+        await this.page.getByRole('button', { name: 'Edit' }).click();
+
+    }
+
+    // async selectProjectType(project: string) {
+
+    //     await this.page
+    //         .getByRole('combobox')
+    //         .filter({ hasText: 'Project Type' })
+    //         .click();
+
+    //     await this.page.getByRole('option', {
+    //         name: project,
+    //         exact: true
+    //     }).click();
+
+    //     console.log(`Project Type Selected : ${project}`);
+    // }
+
+    // async selectIndustryType(industry: string) {
+
+    //     await this.page
+    //         .getByRole('combobox')
+    //         .filter({ hasText: 'Industry Type' })
+    //         .click();
+
+    //     await this.page.getByRole('option', {
+    //         name: industry,
+    //         exact: true
+    //     }).click();
+
+    //     console.log(`Industry Type Selected : ${industry}`);
+    // }
+
+    // async selectServiceLine(service: string) {
+
+    //     await this.page
+    //         .getByRole('combobox')
+    //         .filter({ hasText: 'Service Line' })
+    //         .click();
+
+    //     await this.page.getByRole('option', {
+    //         name: service,
+    //         exact: true
+    //     }).click();
+
+    //     console.log(`Service Line Selected : ${service}`);
+    // }
+
+
+    async clearTechStack() {
+
+        const clearIcon = this.page
+            .locator('button:has(label:text("Tech Stack")) [data-testid="clear-icon"]');
+
+        if (await clearIcon.count() > 0) {
+
+            await clearIcon.click();
+
+            console.log("Tech Stack Cleared");
+
+            await this.page.waitForTimeout(1000);
+        }
+    }
+
+    async selectTechStack(tech: string) {
+
+        await this.page
+            .locator('label:has-text("Tech Stack")')
+            .locator('..')
+            .getByRole('button')
+            .click();
+
+        await this.page.getByRole('option', {
+            name: tech,
+            exact: true
+        }).click();
+
+        // Dropdown close
+        await this.page.keyboard.press('Escape');
+
+        console.log(`Tech Stack Selected : ${tech}`);
+    }
+
+
+    // async addNotes(note: string) {
+    //     await this.page.getByRole('button', { name: 'Add' }).click();
+    //     await this.page.getByPlaceholder('Write a note...').fill(note);
+    // }
+
+
+    async clickSave() {
+
+        const saveButton = this.page.getByRole('button', {
+            name: 'Save',
+            exact: true
+        });
+
+        await saveButton.scrollIntoViewIfNeeded();
+
+        await saveButton.waitFor({ state: 'visible' });
+
+        await saveButton.click();
+
+        console.log("Save Button Clicked");
+    }
+
+    async downloadlistReport(): Promise<string> {
+        return await this.downloadCSV();
+
+    }
+
+
+
+
+}

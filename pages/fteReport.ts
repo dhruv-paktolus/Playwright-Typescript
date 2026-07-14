@@ -1,5 +1,4 @@
-import { expect, Page } from '@playwright/test';
-import path from 'path';
+import { Page } from '@playwright/test';
 import { BasePage } from './basePage';
 
 

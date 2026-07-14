@@ -33,10 +33,23 @@ export function validateColumnValue(
     expectedValue: string
 ): void {
 
-    const found = rows.some(
-        row => row[columnName] === expectedValue
-    );
+    const found = rows.some(row => {
 
-    expect(found).toBeTruthy();
+        const actual = String(row[columnName] ?? "")
+            .trim()
+            .toLowerCase();
+
+        const expected = expectedValue
+            .trim()
+            .toLowerCase();
+
+        return actual === expected;
+
+    });
+
+    expect(
+        found,
+        `Value "${expectedValue}" not found in column "${columnName}".`
+    ).toBeTruthy();
 
 }

@@ -1,0 +1,23 @@
+import { readCSV } from './csvUtils';
+import {
+    validateCSVNotEmpty,
+    validateRowExists,
+    validateHeaders
+} from './csvValidation';
+
+export async function downloadAndValidateCSV(
+    downloadFunction: () => Promise<string>,
+    headers: string[]
+) {
+    const filePath = await downloadFunction();
+
+    const rows = await readCSV(filePath);
+
+    validateRowExists(rows);
+
+    validateCSVNotEmpty(rows);
+
+    validateHeaders(rows, headers);
+
+    return rows;
+}

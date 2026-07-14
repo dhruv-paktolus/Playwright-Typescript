@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { UserProductionReport } from "../pages/UserProductionReport";
+import { UserProductionReport } from '../pages/UserProductionReport';
 import { LoginPage } from "../pages/LoginPage";
 
 
 test('User Production Report', async ({ page }) => {
 
     console.log("====================================");
-    console.log("FTE REPORT TEST STARTED");
+    console.log("USER PRODUCTION REPORT TEST STARTED");
     console.log("====================================");
 
     // Login
@@ -39,7 +39,7 @@ test('User Production Report', async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
-   await ReportPage.selectclient('BI Tool');
+   await ReportPage.selectClientFilter('BI Tool');
 
     console.log('Selecting Client Filter');
 
@@ -48,7 +48,6 @@ test('User Production Report', async ({ page }) => {
     await ReportPage.selectProjects('Other - PK BI Tool');
 
     console.log('Selecting Project Filter');
-
 
     await page.waitForTimeout(3000);
 
@@ -86,11 +85,17 @@ test('User Production Report', async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
+    
+
     // Screenshot
     await page.screenshot({
         path: "screenshots/UserProductionReport.png",
         fullPage: true
 
     });
+
+    console.log("====================================");
+    console.log("User Production REPORT TEST COMPLETED");
+    console.log("====================================");
 
 });

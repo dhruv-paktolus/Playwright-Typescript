@@ -20,8 +20,6 @@ export class UserProductionReport {
 
         await this.page.waitForTimeout(6000);
 
-        
-
     }
      
 
@@ -60,35 +58,28 @@ export class UserProductionReport {
 
             console.log('Client Filter Cleared');
 
-            await this.page.waitForTimeout(3000);
+            await this.page.waitForTimeout(1000);
         }
     }
 
 
-    async selectclient(client: string) {
+    async selectClientFilter(client: string) {
+        const chipButton = this.page.locator(`div[title="${client}"] button`);
 
-    const clientFilter = this.page
-        .getByRole('combobox')
-        .filter({ hasText: 'Client Name' });
+        if (await chipButton.isVisible()) {
+            await chipButton.click();
+            console.log(`${client} Removed`);
+            await this.page.waitForTimeout(1000);
+        }
 
-    await clientFilter.click();
+        await this.page.getByRole('combobox').filter({ hasText: 'Client Name' }).click();
 
-    const searchClient = this.page.getByPlaceholder('Search Client...');
+        await this.page.getByPlaceholder('Search Client...').fill(client);
 
-    await searchClient.waitFor({ state: 'visible' });
+        await this.page.getByRole('option', { name: client }).first().click();
 
-    await searchClient.fill(client);
-
-    await this.page.getByRole('option', {
-        name: client,
-        exact: true
-    }).first().click();
-
-    // Dropdown close
-    await this.page.keyboard.press('Escape');
-
-    console.log(`Client Selected : ${client}`);
-}
+        console.log(`Client Selected : ${client}`);
+    }
 
     async clearProjectsFilter() {
 
