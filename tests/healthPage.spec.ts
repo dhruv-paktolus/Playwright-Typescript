@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
+test.setTimeout(180000);
 import { LoginPage } from "../pages/LoginPage";
 import { healthPage } from "../pages/healthPage";
-import { readCSV } from '../utils/csvUtils';
+import { downloadAndValidateCSV } from '../utils/reportUtils';
 import {
-    validateCSVNotEmpty,
-    validateRowExists,
-    validateHeaders,
-    validateColumnValue
-} from '../utils/csvValidation';
+    HEALTH_REPORT_HEADERS,
+    PROJECT_STATUS
+} from "../utils/constants";
+import { validateColumnValue } from '../utils/csvValidation';
 import { captureScreenshot } from '../utils/screenshotUtils';
 
 
@@ -32,12 +32,15 @@ test('Health Page', async ({ page }) => {
     console.log("Login Successful");
     console.log("Current URL:", page.url());
 
-    // Open Detail Report
+    // Open Health Page
     const projectHealth = new healthPage(page);
 
     await projectHealth.openProject();
 
     await page.waitForTimeout(6000);
+
+    // Clear Status if already selected
+    await projectHealth.clearStatusFilter();
 
     await projectHealth.selectClientFilter('BI Tool');
 
@@ -65,46 +68,97 @@ test('Health Page', async ({ page }) => {
 
     await page.waitForTimeout(2000);
 
-    // Download CSV
-    const hoursFilePath = await projectHealth.downloadhealthReport();
+    // Default Report Download
+    const defaultRows = await downloadAndValidateCSV(
+        () => projectHealth.downloadhealthReport(),
+        HEALTH_REPORT_HEADERS
+    );
 
-    const hoursRows = await readCSV(hoursFilePath);
-
-    // Basic Validation
-    validateRowExists(hoursRows);
-
-    validateCSVNotEmpty(hoursRows);
-
-    // Header Validation
-    validateHeaders(hoursRows, [
-        "Client Name",
-        "Project Name",
-        "Billing Type",
-        "CSM",
-        "Total Allocated Hours",
-        "Monthly Allocated Hours",
-        "Billable Hours",
-        "Non - Billable Hours",
-        "Adjusted FTE Hours",
-        "Remaining Hours",
-        "Remaining Hours %",
-        "Status",
-        "Industry Type",
-        "Service Line",
-        "Project Type",
-        "Industry Type",
-    ]);
-
-    // Data Validation
     validateColumnValue(
-        hoursRows,
+        defaultRows,
         "Project Name",
         "Other - PK BI Tool"
     );
 
-    console.log(Object.keys(hoursRows[0]));
+    await projectHealth.clearAllFilters();
+
+    await page.waitForLoadState('networkidle');
+
+    await page.waitForTimeout(3000);
+
+    for (const status of PROJECT_STATUS) {
+
+        console.log(`========== ${status} START ==========`);
+
+        await projectHealth.selectStatus(status);
+        console.log(`${status} selected`);
+
+        await page.waitForTimeout(2000);
+
+        console.log(`${status} downloading`);
+
+        const rows = await downloadAndValidateCSV(
+            () => projectHealth.downloadhealthReport(),
+            HEALTH_REPORT_HEADERS
+        );
+
+        console.log(`${status} download completed`);
+
+        validateColumnValue(rows, "Status", status);
+
+        console.log(`${status} validation passed`);
+
+        await projectHealth.clearStatusFilter();
+
+        console.log(`${status} filter cleared`);
+
+        await page.pause();
+
+        // Overage
+        await projectHealth.openOverage();
+        console.log("Overage Opened");
+
+        await page.waitForTimeout(2000);
+
+        const overageRows = await downloadAndValidateCSV(
+            () => projectHealth.downloadOverageReport(),
+            HEALTH_REPORT_HEADERS
+        );
+
+        validateColumnValue(
+            overageRows,
+            "Status",
+            status
+        );
+
+        // No Allocation
+        await projectHealth.openNoAllocation();
+        console.log("No Allocation Opened");
+
+        await page.waitForTimeout(2000);
+
+        const noAllocationRows = await downloadAndValidateCSV(
+            () => projectHealth.downloadNoAllocationReport(),
+            HEALTH_REPORT_HEADERS
+        );
+
+        validateColumnValue(
+            noAllocationRows,
+            "Status",
+            status
+        );
 
 
+
+        console.log(`========== ${status} END ==========\n`);
+
+    }
+
+    // await page.pause();
+
+    //await projectHealth.openAddButton();
+
+    // await page.waitForTimeout(2000);
 
     await captureScreenshot(
         page,

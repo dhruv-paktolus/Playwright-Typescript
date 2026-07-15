@@ -23,6 +23,25 @@ export class healthPage extends BasePage {
         await this.page.waitForTimeout(6000);
 
     }
+
+    async selectDateFilter() {
+
+        await this.page.locator('#date').click();
+
+        // await this.page.getByRole('button',{
+        //     name: 'February',
+        //     exact: true
+        // }).click();
+
+        await this.page.waitForTimeout(3000);
+
+        await this.page.getByRole('button', { name: 'June', exact: true }).click();
+
+        // Dropdown close
+        await this.page.keyboard.press('Escape');
+
+    }
+
     async clearClientFilter() {
 
         const clearIcons = this.page.getByTestId('clear-icon');
@@ -190,11 +209,41 @@ export class healthPage extends BasePage {
         console.log(`Tech Stack Selected : ${tech}`);
     }
 
+    async openOverage(){
+
+        await this.page
+        .getByRole('button',{name: ' Overage '})
+        .click();
+    }
+
+    async openNoAllocation(){
+        await this.page
+        .getByRole('button',{name: ' No Allocation '})
+        .click();
+
+    }
+
 
     async downloadhealthReport(): Promise<string> {
         return await this.downloadCSV();
     }
 
+     async downloadOverageReport(): Promise<string> {
+        return await this.downloadCSV();
+    }
+
+    async downloadNoAllocationReport(): Promise<string> {
+        return await this.downloadCSV();
+    }
+
+    // async openAddButton(){
+
+    //     await this.page.getByTestId('add-button').click();
+
+
+
+
+    
 
 
 }

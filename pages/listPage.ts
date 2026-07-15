@@ -73,50 +73,50 @@ export class listPage extends BasePage {
 
     }
 
-    // async selectProjectType(project: string) {
+    async selectProjectType(project: string) {
 
-    //     await this.page
-    //         .getByRole('combobox')
-    //         .filter({ hasText: 'Project Type' })
-    //         .click();
+        await this.page
+            .getByRole('combobox')
+            .filter({ hasText: 'Project Type' })
+            .click();
 
-    //     await this.page.getByRole('option', {
-    //         name: project,
-    //         exact: true
-    //     }).click();
+        await this.page.getByRole('option', {
+            name: project,
+            exact: true
+        }).click();
 
-    //     console.log(`Project Type Selected : ${project}`);
-    // }
+        console.log(`Project Type Selected : ${project}`);
+    }
 
-    // async selectIndustryType(industry: string) {
+    async selectIndustryType(industry: string) {
 
-    //     await this.page
-    //         .getByRole('combobox')
-    //         .filter({ hasText: 'Industry Type' })
-    //         .click();
+        await this.page
+            .getByRole('combobox')
+            .filter({ hasText: 'Industry Type' })
+            .click();
 
-    //     await this.page.getByRole('option', {
-    //         name: industry,
-    //         exact: true
-    //     }).click();
+        await this.page.getByRole('option', {
+            name: industry,
+            exact: true
+        }).click();
 
-    //     console.log(`Industry Type Selected : ${industry}`);
-    // }
+        console.log(`Industry Type Selected : ${industry}`);
+    }
 
-    // async selectServiceLine(service: string) {
+    async selectServiceLine(service: string) {
 
-    //     await this.page
-    //         .getByRole('combobox')
-    //         .filter({ hasText: 'Service Line' })
-    //         .click();
+        await this.page
+            .getByRole('combobox')
+            .filter({ hasText: 'Service Line' })
+            .click();
 
-    //     await this.page.getByRole('option', {
-    //         name: service,
-    //         exact: true
-    //     }).click();
+        await this.page.getByRole('option', {
+            name: service,
+            exact: true
+        }).click();
 
-    //     console.log(`Service Line Selected : ${service}`);
-    // }
+        console.log(`Service Line Selected : ${service}`);
+    }
 
 
     async clearTechStack() {
@@ -154,10 +154,10 @@ export class listPage extends BasePage {
     }
 
 
-    // async addNotes(note: string) {
-    //     await this.page.getByRole('button', { name: 'Add' }).click();
-    //     await this.page.getByPlaceholder('Write a note...').fill(note);
-    // }
+    async addNotes(note: string) {
+        await this.page.getByRole('button', { name: 'Add' }).click();
+        await this.page.getByPlaceholder('Write a note...').fill(note);
+    }
 
 
     async clickSave() {

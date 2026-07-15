@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+test.setTimeout(180000);
 import { LoginPage } from "../pages/LoginPage";
 import { listPage } from "../pages/listPage";
 import { downloadAndValidateCSV } from '../utils/reportUtils';
@@ -31,7 +32,7 @@ test('List Page', async ({ page }) => {
     console.log("Login Successful");
     console.log("Current URL:", page.url());
 
-    // Open Detail Report
+    // Open List Page
     const projectList = new listPage(page);
 
     await projectList.openProject();
@@ -63,25 +64,25 @@ test('List Page', async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
-    //await projectList.selectProjectType('General Marketing Project');
+    await projectList.selectProjectType('Consulting');
 
-    //await page.waitForTimeout(1000);
+    await page.waitForTimeout(1000);
 
-    //await projectList.selectIndustryType('Financial Services');
+    await projectList.selectIndustryType('Insurance');
 
-    //await page.waitForTimeout(1000);
+    await page.waitForTimeout(1000);
 
-    //await projectList.selectServiceLine('DevOps');
+    await projectList.selectServiceLine('GEO');
 
-    //wait page.waitForTimeout(1000);
+    await page.waitForTimeout(1000);
 
     await projectList.selectTechStack('Android');
 
     await page.waitForTimeout(2000);
 
-    //await projectList.addNotes("Automation testing by Playwright");
+    await projectList.addNotes("Automation testing by Playwright");
 
-    //await page.waitForTimeout(2000);
+    await page.waitForTimeout(2000);
 
     await projectList.clickSave();
 
@@ -100,37 +101,37 @@ test('List Page', async ({ page }) => {
     await projectList.clearAllFilters();
 
     await page.waitForLoadState('networkidle');
+
     await page.waitForTimeout(3000);
 
 
     // Status Loop
     for (const status of PROJECT_STATUS) {
 
-        console.log(`Checking Status : ${status}`);
+        console.log(`========== ${status} START ==========`);
 
         await projectList.selectStatus(status);
+        console.log(`${status} selected`);
 
         await page.waitForTimeout(2000);
+
+        console.log(`${status} downloading`);
 
         const rows = await downloadAndValidateCSV(
             () => projectList.downloadlistReport(),
             PROJECT_LIST_HEADERS
         );
 
-        validateColumnValue(
-            rows,
-            "Status",
-            status
-        );
+        console.log(`${status} download completed`);
 
-        //await page.pause();
+        validateColumnValue(rows, "Status", status);
+
+        console.log(`${status} validation passed`);
 
         await projectList.clearStatusFilter();
 
-        await page.waitForLoadState('networkidle');
-        await page.waitForTimeout(1000);
+        console.log(`${status} filter cleared`);
     }
-
     // Screenshot
     await captureScreenshot(
         page,

@@ -206,7 +206,7 @@ export class BasePage {
 
             console.log("Status Filter Cleared");
 
-            await this.page.waitForTimeout(2000);
+            await this.page.waitForTimeout(4000);
 
         } else {
 
@@ -227,32 +227,33 @@ export class BasePage {
         }).click();
 
         // Dropdown close
-        await this.page.keyboard.press('Escape');
+        // await this.page.keyboard.press('Escape');
 
         console.log(`Status Selected : ${status}`);
     }
+    
 
 
     async clearAllFilters() {
 
-    while (true) {
+        while (true) {
 
-        const clearIcons = this.page.getByTestId("clear-icon");
+            const clearIcons = this.page.getByTestId("clear-icon");
 
-        const count = await clearIcons.count();
+            const count = await clearIcons.count();
 
-        if (count === 0) {
-            break;
+            if (count === 0) {
+                break;
+            }
+
+            await clearIcons.first().click();
+
+            // Wait for UI update after removing one filter
+            await this.page.waitForTimeout(1000);
         }
 
-        await clearIcons.first().click();
-
-        // Wait for UI update after removing one filter
-        await this.page.waitForTimeout(1000);
+        console.log("All Filters Cleared");
     }
-
-    console.log("All Filters Cleared");
-}
 
     async downloadCSV(downloadIndex: number = 0): Promise<string> {
 
@@ -277,6 +278,8 @@ export class BasePage {
             'downloads',
             download.suggestedFilename()
         );
+
+
 
         await download.saveAs(downloadPath);
 
