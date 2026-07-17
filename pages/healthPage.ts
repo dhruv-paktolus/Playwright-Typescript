@@ -1,5 +1,7 @@
 import { Page } from "@playwright/test";
 import { BasePage } from './basePage';
+import * as fs from "fs";
+import * as path from "path";
 
 export class healthPage extends BasePage {
 
@@ -40,6 +42,42 @@ export class healthPage extends BasePage {
         // Dropdown close
         await this.page.keyboard.press('Escape');
 
+    }
+
+    async clearOverageFilter() {
+
+        const overageButton = this.page
+            .getByRole('button', { name: 'Overage' });
+
+        const className = await overageButton.getAttribute('class');
+
+        if (className?.includes('styles_active')) {
+
+            await overageButton.click();
+
+            console.log("Overage Filter Cleared");
+        } else {
+
+            console.log("Overage Filter Already Cleared");
+        }
+    }
+
+    async clearNoAllocationFilter() {
+
+        const noAllocationButton = this.page
+            .getByRole('button', { name: 'No Allocation' });
+
+        const className = await noAllocationButton.getAttribute('class');
+
+        if (className?.includes('styles_active')) {
+
+            await noAllocationButton.click();
+
+            console.log("No Allocation Filter Cleared");
+        } else {
+
+            console.log("No Allocation Filter Already Cleared");
+        }
     }
 
     async clearClientFilter() {
@@ -209,41 +247,127 @@ export class healthPage extends BasePage {
         console.log(`Tech Stack Selected : ${tech}`);
     }
 
-    async openOverage(){
 
-        await this.page
-        .getByRole('button',{name: ' Overage '})
-        .click();
+    async openOverage() {
+
+        const overageButton = this.page.getByRole('button', {
+            name: /Overage/
+        });
+
+        await overageButton.click();
+
+        // Wait until Overage becomes active
+        await this.page.waitForFunction(() => {
+            const btn = [...document.querySelectorAll("button")]
+                .find(b => b.textContent?.trim() === "Overage");
+
+            return btn?.className.includes("styles_active");
+        });
+
+        console.log("Overage Opened");
     }
 
-    async openNoAllocation(){
-        await this.page
-        .getByRole('button',{name: ' No Allocation '})
-        .click();
 
+    async openNoAllocation() {
+
+        const noAllocationButton = this.page.getByRole('button', {
+            name: /No Allocation/
+        });
+
+        await noAllocationButton.click();
+
+        await this.page.waitForFunction(() => {
+            const btn = [...document.querySelectorAll("button")]
+                .find(b => b.textContent?.trim() === "No Allocation");
+
+            return btn?.className.includes("styles_active");
+        });
+
+        console.log("No Allocation Opened");
     }
 
 
     async downloadhealthReport(): Promise<string> {
+
         return await this.downloadCSV();
+
     }
 
-     async downloadOverageReport(): Promise<string> {
-        return await this.downloadCSV();
+    async downloadOverageReport(): Promise<string> {
+
+        const oldPath = await this.downloadCSV();
+
+        const newPath = path.join(
+            process.cwd(),
+            "downloads",
+            "Overage_Report.csv"
+        );
+
+        if (fs.existsSync(newPath)) {
+            fs.unlinkSync(newPath);
+        }
+
+        fs.renameSync(oldPath, newPath);
+
+        console.log("Overage Report Downloaded");
+
+        return newPath;
     }
 
     async downloadNoAllocationReport(): Promise<string> {
-        return await this.downloadCSV();
+
+        const oldPath = await this.downloadCSV();
+
+        const newPath = path.join(
+            process.cwd(),
+            "downloads",
+            "No_Allocation_Report.csv"
+        );
+
+        if (fs.existsSync(newPath)) {
+            fs.unlinkSync(newPath);
+        }
+
+        fs.renameSync(oldPath, newPath);
+
+        console.log("No Allocation Report Downloaded");
+
+        return newPath;
     }
 
-    // async openAddButton(){
+    async applyProjectFilter() {
 
-    //     await this.page.getByTestId('add-button').click();
+        await this.selectProjects("Other - PK BI Tool");
 
+        console.log("Project Filter Applied");
+    }
 
+    async openAddButton() {
 
+        await this.page.getByTestId('add-button').click();
+    }
 
-    
+    async clickNotes() {
+        await this.page.getByRole('tab', { name: 'Notes' }).click();
 
+    }
+
+    async clickDetails() {
+        await this.page.getByRole('tab', { name: 'Details' }).click();
+
+    }
+
+    async clickTotalTimeExpended() {
+        await this.page.getByRole('tab', { name: 'Total Time Expended' }).click();
+
+    }
+
+    async clickAuditLog() {
+        await this.page.getByRole('tab', { name: 'Audit Log' }).click();
+    }
+
+    async clickCloseButton() {
+        await this.page.getByRole('button').first().click();
+    }
 
 }

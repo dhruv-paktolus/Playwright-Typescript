@@ -15,35 +15,37 @@ test('Valid Login', async ({ page }) => {
 
     await expect(page).toHaveURL(/dashboard/);
 
+    console.log("Login Successful");
+
     await page.screenshot({
         path: 'screenshots/login-success.png',
         fullPage: true
     });
-    
+
     await loginPage.logout()
 
 });
 
-    test('Invaild Email + Invalid Password', async ({ page }) => {
+test('Invaild Email + Invalid Password', async ({ page }) => {
 
-        const loginPage = new LoginPage(page);
+    const loginPage = new LoginPage(page);
 
-        await loginPage.navigate();
+    await loginPage.navigate();
 
-        await loginPage.login(
-            process.env.INVALID_EMAIL!,
-            process.env.INVALID_PASSWORD!
-        );
+    await loginPage.login(
+        process.env.INVALID_EMAIL!,
+        process.env.INVALID_PASSWORD!
+    );
 
-            await page.screenshot({
+    await page.screenshot({
         path: 'screenshots/login-fail.png',
         fullPage: true
     });
 
-         await expect(
+    await expect(
         page.getByText('Invalid credentials')
-        ).toBeVisible();
+    ).toBeVisible();
 
-        console.log("Invalid credentials");
+    console.log("Invalid Login Validation Passed");
 
-    });
+});

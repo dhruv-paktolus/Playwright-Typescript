@@ -280,7 +280,6 @@ export class BasePage {
         );
 
 
-
         await download.saveAs(downloadPath);
 
         console.log(`CSV Downloaded : ${download.suggestedFilename()}`);

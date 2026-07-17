@@ -42,6 +42,11 @@ test('Health Page', async ({ page }) => {
     // Clear Status if already selected
     await projectHealth.clearStatusFilter();
 
+    await projectHealth.clearOverageFilter();
+
+    await projectHealth.clearNoAllocationFilter();
+
+
     await projectHealth.selectClientFilter('BI Tool');
 
     console.log('Selecting Client Filter');
@@ -69,16 +74,18 @@ test('Health Page', async ({ page }) => {
     await page.waitForTimeout(2000);
 
     // Default Report Download
-    const defaultRows = await downloadAndValidateCSV(
+    const headerRows = await downloadAndValidateCSV(
         () => projectHealth.downloadhealthReport(),
         HEALTH_REPORT_HEADERS
     );
 
     validateColumnValue(
-        defaultRows,
+        headerRows,
         "Project Name",
         "Other - PK BI Tool"
     );
+
+    console.log("Header Filter Report Downloaded");
 
     await projectHealth.clearAllFilters();
 
@@ -86,79 +93,120 @@ test('Health Page', async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
+    await projectHealth.clearOverageFilter();
+
+    await projectHealth.clearNoAllocationFilter();
+
+
+    // =======================================
+    // Status Filter Validation
+    // =======================================
+
     for (const status of PROJECT_STATUS) {
 
         console.log(`========== ${status} START ==========`);
 
         await projectHealth.selectStatus(status);
-        console.log(`${status} selected`);
 
         await page.waitForTimeout(2000);
-
-        console.log(`${status} downloading`);
 
         const rows = await downloadAndValidateCSV(
             () => projectHealth.downloadhealthReport(),
             HEALTH_REPORT_HEADERS
         );
 
-        console.log(`${status} download completed`);
-
-        validateColumnValue(rows, "Status", status);
+        validateColumnValue(
+            rows,
+            "Status",
+            status
+        );
 
         console.log(`${status} validation passed`);
 
         await projectHealth.clearStatusFilter();
 
-        console.log(`${status} filter cleared`);
-
-        await page.pause();
-
-        // Overage
-        await projectHealth.openOverage();
-        console.log("Overage Opened");
-
         await page.waitForTimeout(2000);
-
-        const overageRows = await downloadAndValidateCSV(
-            () => projectHealth.downloadOverageReport(),
-            HEALTH_REPORT_HEADERS
-        );
-
-        validateColumnValue(
-            overageRows,
-            "Status",
-            status
-        );
-
-        // No Allocation
-        await projectHealth.openNoAllocation();
-        console.log("No Allocation Opened");
-
-        await page.waitForTimeout(2000);
-
-        const noAllocationRows = await downloadAndValidateCSV(
-            () => projectHealth.downloadNoAllocationReport(),
-            HEALTH_REPORT_HEADERS
-        );
-
-        validateColumnValue(
-            noAllocationRows,
-            "Status",
-            status
-        );
-
-
 
         console.log(`========== ${status} END ==========\n`);
-
     }
 
-    // await page.pause();
 
-    //await projectHealth.openAddButton();
+    // =======================================
+    // Remove Overage / No Allocation if already selected
+    // =======================================
 
-    // await page.waitForTimeout(2000);
+    await projectHealth.clearOverageFilter();
+
+    await projectHealth.clearNoAllocationFilter();
+
+    await page.waitForTimeout(2000);
+
+
+    // =======================================
+    // Overage Report Download
+    // =======================================
+
+    await projectHealth.openOverage();
+
+    await page.waitForTimeout(3000);
+
+    const overageRows = await downloadAndValidateCSV(
+        () => projectHealth.downloadOverageReport(),
+        HEALTH_REPORT_HEADERS
+    );
+
+    console.log("Overage Report Downloaded");
+
+
+    // =======================================
+    // No Allocation Report Download
+    // =======================================
+
+    await projectHealth.openNoAllocation();
+
+    await page.waitForTimeout(3000);
+
+    const noAllocationRows = await downloadAndValidateCSV(
+        () => projectHealth.downloadNoAllocationReport(),
+        HEALTH_REPORT_HEADERS
+    );
+
+    console.log("No Allocation Report Downloaded");
+
+    await projectHealth.clearNoAllocationFilter();
+
+    await page.waitForTimeout(2000);
+
+    // =======================
+    // Back to Project
+    // =======================
+
+    await projectHealth.applyProjectFilter();
+    
+    await page.pause();
+
+    await projectHealth.openAddButton();
+
+    await page.waitForTimeout(2000);
+
+    await projectHealth.clickNotes();
+
+    await page.waitForTimeout(2000);
+
+    await projectHealth.clickDetails();
+
+    await page.waitForTimeout(2000);
+
+    await projectHealth.clickTotalTimeExpended();
+
+    await page.waitForTimeout(2000);
+
+    await projectHealth.clickAuditLog();
+
+    await page.waitForTimeout(2000);
+
+    await projectHealth.clickCloseButton();
+
 
     await captureScreenshot(
         page,

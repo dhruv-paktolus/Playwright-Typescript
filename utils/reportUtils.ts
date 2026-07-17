@@ -13,6 +13,10 @@ export async function downloadAndValidateCSV(
 
     const rows = await readCSV(filePath);
 
+    console.log("CSV Path:", filePath);
+    console.log("Rows:", rows.length);
+    console.log(rows);
+
     validateRowExists(rows);
 
     validateCSVNotEmpty(rows);
