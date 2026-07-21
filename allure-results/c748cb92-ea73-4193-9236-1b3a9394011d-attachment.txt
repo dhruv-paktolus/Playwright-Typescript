@@ -1,0 +1,33 @@
+====================================
+USER PRODUCTION REPORT TEST STARTED
+====================================
+Opening URL: https://dev.clickup.paktolus.io/auth/login
+====================================
+Current URL : https://dev.clickup.paktolus.io/dashboard
+====================================
+Login Successful
+Current URL: https://dev.clickup.paktolus.io/dashboard
+Client Selected : BI Tool
+Selecting Client Filter
+Other - PK BI Tool Removed
+Project Selected : Other - PK BI Tool
+Selecting Project Filter
+Current URL : https://dev.clickup.paktolus.io/project-report
+User Filter Cleared
+User Filter Cleared
+User Selected : Dhruv Jawkhedkar
+Selected User : Dhruv Jawkhedkar
+CSV Downloaded : Project - User Production Report_Jun.csv
+[
+  'QB Project Name',
+  'Email',
+  'Name',
+  'Client Name',
+  'Project',
+  'Billing Type',
+  'Actual Working Hours'
+]
+Screenshot Saved : C:\Users\DhruvJawkhedkar\Playwright-Typescript\screenshots\UserProductionReport.png
+====================================
+User Production REPORT TEST COMPLETED
+====================================

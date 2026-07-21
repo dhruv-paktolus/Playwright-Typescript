@@ -182,28 +182,30 @@ test('Health Page', async ({ page }) => {
     // =======================
 
     await projectHealth.applyProjectFilter();
+
+    await page.waitForTimeout(3000);
     
-    await page.pause();
+    //await page.pause();
 
     await projectHealth.openAddButton();
 
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(3000);
 
     await projectHealth.clickNotes();
 
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(3000);
 
     await projectHealth.clickDetails();
 
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(3000);
 
     await projectHealth.clickTotalTimeExpended();
 
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(3000);
 
     await projectHealth.clickAuditLog();
 
-    await page.waitForTimeout(2000);
+    await page.waitForTimeout(3000);
 
     await projectHealth.clickCloseButton();
 

@@ -34,7 +34,7 @@ export class BasePage {
 
         const count = await clearIcons.count();
 
-        if (count > 0) {
+        if (count > 1) {
 
             await clearIcons.first().click();
 

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-test.setTimeout(180000);
+test.setTimeout(220000);
 import { LoginPage } from "../pages/LoginPage";
 import { listPage } from "../pages/listPage";
 import { downloadAndValidateCSV } from '../utils/reportUtils';
@@ -40,7 +40,8 @@ test('List Page', async ({ page }) => {
     await page.waitForTimeout(6000);
 
     // Clear Status if already selected
-    await projectList.clearStatusFilter();
+
+    await projectList.clearAllFilters();
 
     await page.waitForTimeout(1000);
 
@@ -49,6 +50,9 @@ test('List Page', async ({ page }) => {
     console.log('Selecting Client Filter');
 
     await page.waitForTimeout(3000);
+
+    //========================== Billing Type Hourly Project ==========================
+
 
     await projectList.selectProjects('Other - PK BI Tool');
 
@@ -64,23 +68,28 @@ test('List Page', async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
-    await projectList.selectProjectType('Consulting');
+    // await projectList.selectProjectType('Consulting');
 
-    await page.waitForTimeout(1000);
+    // await page.waitForTimeout(1000);
 
-    await projectList.selectIndustryType('Insurance');
+    // await projectList.selectIndustryType('Insurance');
 
-    await page.waitForTimeout(1000);
+    // await page.waitForTimeout(1000);
 
-    await projectList.selectServiceLine('GEO');
+    // await projectList.selectServiceLine('GEO');
 
-    await page.waitForTimeout(1000);
+    //await projectList.selectCSMFilter('Danyelle Ellett');
+
+    // await page.waitForTimeout(1000);
+
+     await page.pause();
 
     await projectList.selectTechStack('Android');
 
-    await page.waitForTimeout(2000);
 
-    await projectList.addNotes("Automation testing by Playwright");
+    //await page.waitForTimeout(2000);
+
+    // await projectList.addNotes("Automation testing by Playwright");
 
     await page.waitForTimeout(2000);
 
@@ -132,10 +141,83 @@ test('List Page', async ({ page }) => {
 
         console.log(`${status} filter cleared`);
     }
+
+    await page.waitForTimeout(3000);
+
     // Screenshot
     await captureScreenshot(
         page,
         "listPage"
+    );
+
+    //====================== Billing Type Project ================================
+
+
+    await projectList.selectProjects('Creatio Sales Module');
+
+    await projectList.selectBillingFilter('Project');
+
+    //await page.pause();
+
+    await page.waitForTimeout(3000);
+
+    await projectList.openEdit();
+
+    // await page.waitForTimeout(3000);
+
+    //await projectList.selectCSMFilter('Ankit Narwade');
+
+    await page.waitForTimeout(3000);
+
+    await projectList.selectTechStack('Creatio');
+
+    await projectList.clickSave();
+
+    await page.waitForTimeout(3000);
+
+    // Screenshot
+    await captureScreenshot(
+        page,
+        "listPage(Project Billing)"
+    );
+
+    //====================== Billing Type Retainer Project ================================  
+
+    // Clear Status if already selected
+
+
+    await projectList.clearAllFilters();
+
+    await page.waitForTimeout(2000);
+
+    await projectList.selectProjects('Other - PK Sales');
+
+    await projectList.selectBillingFilter('Retainer');
+
+    //await page.pause();
+
+    await page.waitForTimeout(3000);
+
+    await projectList.openEdit();
+
+    // await page.waitForTimeout(3000);
+
+    //await projectList.selectCSMFilter('Tabish Khan, Beau Richmond');
+
+    await page.waitForTimeout(3000);
+
+    await projectList.selectTechStack(' MySQL');
+
+    await page.waitForTimeout(2000);
+
+    await projectList.clickSave();
+
+    await page.waitForTimeout(3000);
+
+    // Screenshot
+    await captureScreenshot(
+        page,
+        "listPage(Retainer Billing)"
     );
 
 

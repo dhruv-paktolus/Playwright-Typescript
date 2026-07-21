@@ -1,0 +1,4 @@
+====================================
+CLIENT PAGE TEST STARTED
+====================================
+Opening URL: https://dev.clickup.paktolus.io/auth/login

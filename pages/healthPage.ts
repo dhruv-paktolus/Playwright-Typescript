@@ -340,6 +340,7 @@ export class healthPage extends BasePage {
         await this.selectProjects("Other - PK BI Tool");
 
         console.log("Project Filter Applied");
+
     }
 
     async openAddButton() {

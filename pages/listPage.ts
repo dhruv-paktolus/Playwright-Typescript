@@ -122,9 +122,11 @@ export class listPage extends BasePage {
     async clearTechStack() {
 
         const clearIcon = this.page
-            .locator('button:has(label:text("Tech Stack")) [data-testid="clear-icon"]');
+            .locator('label:has-text("Tech Stack")')
+            .locator('..')
+            .locator('[data-testid="clear-icon"]');
 
-        if (await clearIcon.count() > 0) {
+        if (await clearIcon.isVisible().catch(() => false)) {
 
             await clearIcon.click();
 
@@ -133,6 +135,7 @@ export class listPage extends BasePage {
             await this.page.waitForTimeout(1000);
         }
     }
+
 
     async selectTechStack(tech: string) {
 
@@ -175,6 +178,52 @@ export class listPage extends BasePage {
 
         console.log("Save Button Clicked");
     }
+
+
+    // async clearBillingFilter() {
+
+    //     const clearIcons = this.page.getByTestId('clear-icon');
+
+    //     const count = await clearIcons.count();
+
+    //     console.log('Clear Icons Count:', count);
+
+    //     if (count > 1) {
+
+    //         // Client filter ka cross button
+    //         await clearIcons.nth(1).click();
+
+    //         console.log('Billing Filter Cleared');
+
+    //         await this.page.waitForTimeout(1000);
+    //     }
+    // }
+
+    // async billingProject(billing : string) {
+
+    //     const billingFilter = this.page
+    //         .getByRole('combobox')
+    //         .filter({ hasText: 'Billing Type' });
+
+    //     await billingFilter.click();
+
+    //     const searchBilling = this.page.getByPlaceholder('Search Billing type...');
+
+    //     await searchBilling.waitFor({ state: 'visible' });
+
+    //     await searchBilling.fill(billing);
+
+    //     await this.page.getByRole('option', {
+    //         name: billing,
+    //         exact: true
+    //     }).first().click();
+
+    //     // Dropdown close
+    //     await this.page.keyboard.press('Escape');
+
+    //     console.log(`Billing Type Selected : ${billing}`);
+    // }
+
 
     async downloadlistReport(): Promise<string> {
         return await this.downloadCSV();

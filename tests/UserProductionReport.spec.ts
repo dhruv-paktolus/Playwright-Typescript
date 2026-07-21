@@ -1,6 +1,14 @@
 import { test, expect } from '@playwright/test';
 import { UserProductionReport } from '../pages/UserProductionReport';
 import { LoginPage } from "../pages/LoginPage";
+import { readCSV } from '../utils/csvUtils';
+import {
+    validateCSVNotEmpty,
+    validateRowExists,
+    validateHeaders,
+    validateColumnValue
+} from '../utils/csvValidation';
+import { captureScreenshot } from '../utils/screenshotUtils';
 
 
 test('User Production Report', async ({ page }) => {
@@ -35,11 +43,11 @@ test('User Production Report', async ({ page }) => {
 
     await ReportPage.selectDateFilter();
 
-    await page.pause();
+    //await page.pause();
 
     await page.waitForTimeout(3000);
 
-   await ReportPage.selectClientFilter('BI Tool');
+    await ReportPage.selectClientFilter('BI Tool');
 
     console.log('Selecting Client Filter');
 
@@ -56,7 +64,7 @@ test('User Production Report', async ({ page }) => {
 
     console.log('Current URL :', page.url());
 
-     // Username Filter
+    // Username Filter
     await ReportPage.clearUserFilter();
 
     console.log('User Filter Cleared');
@@ -70,6 +78,7 @@ test('User Production Report', async ({ page }) => {
     console.log('Selected User : Dhruv Jawkhedkar');
 
     await page.waitForTimeout(3000);
+    
 
     // const users = ["Dhruv Jawkhedkar","Sandip Chavda","Harshad Hakeem, Mohd Abuzer"];
 
@@ -82,17 +91,43 @@ test('User Production Report', async ({ page }) => {
     //     console.log(`Selected User : ${user}`);
 
     // }
+    // Download CSV
+        const hoursFilePath = await ReportPage.downloadUserProductionReport();
+    
+        const hoursRows = await readCSV(hoursFilePath);
+    
+        // Basic Validation
+        validateRowExists(hoursRows);
+    
+        validateCSVNotEmpty(hoursRows);
+
+    // Header Validation
+    validateHeaders(hoursRows, [
+        "QB Project Name",
+        "Email",
+        "Name",
+        "Client Name",
+        "Project",
+        "Billing Type",
+        "Actual Working Hours"
+    ]);
+
+    // Data Validation
+    validateColumnValue(
+        hoursRows,
+        "Project",
+        "Other - PK BI Tool"
+    );
+
+    console.log(Object.keys(hoursRows[0]));
 
     await page.waitForTimeout(3000);
 
-    
-
     // Screenshot
-    await page.screenshot({
-        path: "screenshots/UserProductionReport.png",
-        fullPage: true
-
-    });
+    await captureScreenshot(
+        page,
+        "UserProductionReport"
+    );
 
     console.log("====================================");
     console.log("User Production REPORT TEST COMPLETED");
