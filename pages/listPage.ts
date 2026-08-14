@@ -75,45 +75,59 @@ export class listPage extends BasePage {
 
     async selectProjectType(project: string) {
 
-        await this.page
-            .getByRole('combobox')
-            .filter({ hasText: 'Project Type' })
-            .click();
+        const projectType = this.page.getByRole('combobox', {
+            name: 'Project Type'
+        });
+
+        await projectType.waitFor({ state: 'visible' });
+
+        await projectType.click();
 
         await this.page.getByRole('option', {
             name: project,
             exact: true
         }).click();
 
+        //await this.page.keyboard.press('Escape');
+
         console.log(`Project Type Selected : ${project}`);
     }
 
     async selectIndustryType(industry: string) {
 
-        await this.page
-            .getByRole('combobox')
-            .filter({ hasText: 'Industry Type' })
-            .click();
+        const IndustryType = this.page.getByRole('combobox', {
+            name: 'Industry Type'
+        });
+
+        await IndustryType.waitFor({ state: 'visible' });
+
+        await IndustryType.click();
 
         await this.page.getByRole('option', {
             name: industry,
             exact: true
         }).click();
 
+        //await this.page.keyboard.press('Escape');
+
         console.log(`Industry Type Selected : ${industry}`);
     }
-
     async selectServiceLine(service: string) {
 
-        await this.page
-            .getByRole('combobox')
-            .filter({ hasText: 'Service Line' })
-            .click();
+        const ServiceLine = this.page.getByRole('combobox', {
+            name: 'Service Line'
+        });
+
+        await ServiceLine.waitFor({ state: 'visible' });
+
+        await ServiceLine.click();
 
         await this.page.getByRole('option', {
             name: service,
             exact: true
         }).click();
+
+        //await this.page.keyboard.press('Escape');
 
         console.log(`Service Line Selected : ${service}`);
     }
@@ -230,7 +244,9 @@ export class listPage extends BasePage {
 
     }
 
-
+    // browserclose() {
+    //     this.page.context().browser()?.close();
+    // }
 
 
 }

@@ -30,14 +30,14 @@ export class healthPage extends BasePage {
 
         await this.page.locator('#date').click();
 
-        // await this.page.getByRole('button',{
-        //     name: 'February',
-        //     exact: true
-        // }).click();
+        await this.page.getByRole('button', {
+            name: 'July',
+            exact: true
+        }).click();
 
         await this.page.waitForTimeout(3000);
 
-        await this.page.getByRole('button', { name: 'June', exact: true }).click();
+        await this.page.getByRole('button', { name: 'July', exact: true }).click();
 
         // Dropdown close
         await this.page.keyboard.press('Escape');
@@ -271,19 +271,19 @@ export class healthPage extends BasePage {
     async openNoAllocation() {
 
         const noAllocationButton = this.page.getByRole('button', {
-            name: /No Allocation/
+            name: 'No Allocation',
+            exact: true
+        });
+
+        await noAllocationButton.waitFor({
+            state: 'visible'
         });
 
         await noAllocationButton.click();
 
-        await this.page.waitForFunction(() => {
-            const btn = [...document.querySelectorAll("button")]
-                .find(b => b.textContent?.trim() === "No Allocation");
+        console.log('No Allocation Clicked');
 
-            return btn?.className.includes("styles_active");
-        });
-
-        console.log("No Allocation Opened");
+        await this.page.waitForTimeout(2000);
     }
 
 
@@ -338,6 +338,7 @@ export class healthPage extends BasePage {
     async applyProjectFilter() {
 
         await this.selectProjects("Other - PK BI Tool");
+        //await this.selectProjects("Project- Chemometric Algorithm");
 
         console.log("Project Filter Applied");
 
@@ -370,5 +371,9 @@ export class healthPage extends BasePage {
     async clickCloseButton() {
         await this.page.getByRole('button').first().click();
     }
+
+    // browserclose() {
+    //     this.page.context().browser()?.close();
+    // }
 
 }

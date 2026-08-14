@@ -1,0 +1,5 @@
+Opening URL: https://dev.clickup.paktolus.io/auth/login
+====================================
+Current URL : https://dev.clickup.paktolus.io/auth/error?error=Invalid%20credentials
+====================================
+Invalid Login Validation Passed

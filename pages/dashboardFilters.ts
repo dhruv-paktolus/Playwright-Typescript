@@ -1,8 +1,7 @@
-import { expect, Page } from '@playwright/test';
-import path from 'path';
+import { Page } from '@playwright/test';
 import { BasePage } from './basePage';
 
-export class dashboardFilters extends BasePage{
+export class dashboardFilters extends BasePage {
 
     constructor(page: Page) {
         super(page);
@@ -28,32 +27,18 @@ export class dashboardFilters extends BasePage{
     }
 
     async downloadHoursLoggedCSV(): Promise<string> {
-    return await this.downloadCSV();
-}
+        return await this.downloadCSV();
+    }
 
 
     async downloadTimeEntriesCSV(): Promise<string> {
 
-    await this.page.getByRole('switch', { name: 'Daily Detail' }).click();
+        await this.page.getByRole('switch', { name: 'Daily Detail' }).click();
 
-    return await this.downloadCSV(1);
-}
-
-    async clearUserFilter() {
-
-        const clearIcons =
-            this.page.getByTestId('clear-icon');
-
-        const count =
-            await clearIcons.count();
-
-        if (count > 0) {
-
-            await clearIcons.first().click();
-
-            console.log('Filter Cleared');
-        
-        }
+        return await this.downloadCSV(1);
     }
+    // browserclose() {
+    //     this.page.context().browser()?.close();
+    // }
 
 }

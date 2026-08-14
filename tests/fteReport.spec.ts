@@ -1,8 +1,6 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { fteReport } from '../pages/fteReport';
-import { expect } from '@playwright/test';
-import path from 'path';
 import { readCSV } from '../utils/csvUtils';
 import {
     validateCSVNotEmpty,
@@ -10,10 +8,20 @@ import {
     validateHeaders,
     validateColumnValue
 } from '../utils/csvValidation';
+import {
+    reportStep,
+    setReport
+} from '../utils/allureUtils';
 
 import { captureScreenshot } from '../utils/screenshotUtils';
 
 test('FTE Report', async ({ page }) => {
+
+    await setReport(
+        "BI Tool",
+        "Reports",
+        "FTE Report"
+    );
 
     console.log("====================================");
     console.log("FTE REPORT TEST STARTED");
@@ -22,12 +30,16 @@ test('FTE Report', async ({ page }) => {
     // Login
     const loginPage = new LoginPage(page);
 
-    await loginPage.navigate();
+    await reportStep("Login", async () => {
 
-    await loginPage.login(
-        process.env.EMAIL!,
-        process.env.PASSWORD!
-    );
+        await loginPage.navigate();
+
+        await loginPage.login(
+            process.env.EMAIL!,
+            process.env.PASSWORD!
+        );
+
+    });
 
     await page.waitForLoadState('networkidle');
 
@@ -37,10 +49,18 @@ test('FTE Report', async ({ page }) => {
     // Open FTE Report
     const fteReportPage = new fteReport(page);
 
-    await fteReportPage.openReport();
+    await reportStep("Open FTE Report", async () => {
+
+        await fteReportPage.openReport();
+
+    });
 
     // Date Filter
-    await fteReportPage.selectDateFilter();
+    await reportStep("Select Date Filter", async () => {
+
+        await fteReportPage.selectDateFilter();
+
+    });
 
     // Username Filter
     await fteReportPage.clearUserFilter();
@@ -49,13 +69,31 @@ test('FTE Report', async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
-    await fteReportPage.selectUser("Dhruv Jawkhedkar");
+    await reportStep("Select User", async () => {
 
+        await fteReportPage.clearUserFilter();
+
+        await page.waitForTimeout(3000);
+
+        await fteReportPage.selectUser(
+            "Dhruv Jawkhedkar"
+            //"Shreekanth Chintamalla"
+        );
+
+    });
     console.log('Selected User : Dhruv Jawkhedkar');
+    //console.log('Selected User : Shreekanth Chintamalla');
 
     await page.waitForTimeout(3000);
 
-    await fteReportPage.selectProjects('Other - PK BI Tool');
+    await reportStep("Select Project", async () => {
+
+        await fteReportPage.selectProjects(
+            "Other - PK BI Tool"
+            //"Project- Chemometric Algorithm"
+        );
+
+    });
 
     console.log('Selecting Project Filter');
 
@@ -66,9 +104,13 @@ test('FTE Report', async ({ page }) => {
 
     console.log('Current URL :', page.url());
 
+    let hoursFilePath = "";
 
-    // Download CSV
-    const hoursFilePath = await fteReportPage.downloadFTEReport();
+    await reportStep("Download FTE CSV", async () => {
+
+        hoursFilePath = await fteReportPage.downloadFTEReport();
+
+    });
 
     const hoursRows = await readCSV(hoursFilePath);
 
@@ -96,14 +138,19 @@ test('FTE Report', async ({ page }) => {
         hoursRows,
         "Project",
         "Other - PK BI Tool"
+        //"Project- Chemometric Algorithm"
     );
 
     console.log(Object.keys(hoursRows[0]));
 
-    await captureScreenshot(
-        page,
-        "fteReport"
-    );
+    await reportStep("Capture Screenshot", async () => {
+
+        await captureScreenshot(
+            page,
+            "fteReport"
+        );
+
+    });
 
 
     console.log("====================================");

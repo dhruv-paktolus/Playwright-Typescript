@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-test.setTimeout(180000);
+test.setTimeout(220000);
 import { LoginPage } from "../pages/LoginPage";
 import { healthPage } from "../pages/healthPage";
 import { downloadAndValidateCSV } from '../utils/reportUtils';
@@ -9,9 +9,21 @@ import {
 } from "../utils/constants";
 import { validateColumnValue } from '../utils/csvValidation';
 import { captureScreenshot } from '../utils/screenshotUtils';
+import {
+    reportStep,
+    setReport
+} from "../utils/allureUtils";
 
 
-test('Health Page', async ({ page }) => {
+
+
+test("Health Page", async ({ page }) => {
+
+    await setReport(
+        "BI Tool",
+        "Reports",
+        "Health Report"
+    );
 
     console.log("====================================");
     console.log("HEALTH PAGE TEST STARTED");
@@ -20,12 +32,16 @@ test('Health Page', async ({ page }) => {
     // Login
     const loginPage = new LoginPage(page);
 
-    await loginPage.navigate();
+    await reportStep("Login", async () => {
 
-    await loginPage.login(
-        process.env.EMAIL!,
-        process.env.PASSWORD!
-    );
+        await loginPage.navigate();
+
+        await loginPage.login(
+            process.env.EMAIL!,
+            process.env.PASSWORD!
+        );
+
+    });
 
     await page.waitForLoadState('networkidle');
 
@@ -35,7 +51,14 @@ test('Health Page', async ({ page }) => {
     // Open Health Page
     const projectHealth = new healthPage(page);
 
-    await projectHealth.openProject();
+    await reportStep(
+        "Open Health Page",
+        async () => {
+
+            await projectHealth.openProject();
+
+        }
+    );
 
     await page.waitForTimeout(6000);
 
@@ -46,30 +69,69 @@ test('Health Page', async ({ page }) => {
 
     await projectHealth.clearNoAllocationFilter();
 
+    await reportStep("Select Date Filter", async () => {
 
-    await projectHealth.selectClientFilter('BI Tool');
+        await projectHealth.selectDateFilter();
+
+    });
+
+    await reportStep("Select Client", async () => {
+
+        await projectHealth.selectClientFilter("BI Tool");
+        //await projectHealth.selectClientFilter("BLCK Ops");
+
+    });
 
     console.log('Selecting Client Filter');
 
     await page.waitForTimeout(3000);
 
-    await projectHealth.selectProjects('Other - PK BI Tool');
+    await reportStep("Select Project", async () => {
 
-    await projectHealth.selectBillingFilter('Hourly');
+        await projectHealth.selectProjects("Other - PK BI Tool");
+        //await projectHealth.selectProjects("Project- Chemometric Algorithm");
 
-    await projectHealth.selectCSMFilter('Danyelle Ellett');
+    });
+
+    await reportStep("Select Billing Type", async () => {
+
+        await projectHealth.selectBillingFilter('Hourly');
+        //await projectHealth.selectBillingFilter('Project');
+
+    });
+
+    await reportStep("Select CSM", async () => {
+
+        await projectHealth.selectCSMFilter('Danyelle Ellett');
+
+    });
 
     await page.waitForTimeout(3000);
 
-    await projectHealth.selectIndustry('Financial Services');
+    await reportStep("Select Industry", async () => {
+
+        await projectHealth.selectIndustry('Insurance');
+        //await projectHealth.selectIndustry('High Tech');
+
+    });
 
     await page.waitForTimeout(1000);
 
-    await projectHealth.selectProjectType('General Marketing Project');
+    await reportStep("Select Project Type", async () => {
+
+        await projectHealth.selectProjectType('Consulting');
+        //await projectHealth.selectProjectType('Development Project');
+
+    });
 
     await page.waitForTimeout(1000);
 
-    await projectHealth.selectServiceLine('DevOps');
+    await reportStep("Select Service Line", async () => {
+
+        await projectHealth.selectServiceLine('GEO');
+        //await projectHealth.selectServiceLine('Platform Engineering');
+
+    });
 
     await page.waitForTimeout(2000);
 
@@ -83,6 +145,7 @@ test('Health Page', async ({ page }) => {
         headerRows,
         "Project Name",
         "Other - PK BI Tool"
+        //"Project- Chemometric Algorithm"
     );
 
     console.log("Header Filter Report Downloaded");
@@ -142,41 +205,62 @@ test('Health Page', async ({ page }) => {
     await page.waitForTimeout(2000);
 
 
-    // =======================================
+    // ============================================
     // Overage Report Download
-    // =======================================
+    // ============================================
 
     await projectHealth.openOverage();
 
     await page.waitForTimeout(3000);
 
-    const overageRows = await downloadAndValidateCSV(
-        () => projectHealth.downloadOverageReport(),
-        HEALTH_REPORT_HEADERS
-    );
+    await reportStep("Download Overage Report", async () => {
+
+        await downloadAndValidateCSV(
+            () => projectHealth.downloadOverageReport(),
+            HEALTH_REPORT_HEADERS
+        );
+
+    });
 
     console.log("Overage Report Downloaded");
 
 
-    // =======================================
+    // ============================================
     // No Allocation Report Download
-    // =======================================
+    // ============================================
 
+    // Select No Allocation filter
     await projectHealth.openNoAllocation();
 
     await page.waitForTimeout(3000);
 
-    const noAllocationRows = await downloadAndValidateCSV(
-        () => projectHealth.downloadNoAllocationReport(),
-        HEALTH_REPORT_HEADERS
-    );
+    // Download No Allocation Report
+    await reportStep("Download No Allocation Report", async () => {
+
+        await downloadAndValidateCSV(
+            () => projectHealth.downloadNoAllocationReport(),
+            HEALTH_REPORT_HEADERS
+        );
+
+    });
 
     console.log("No Allocation Report Downloaded");
+
+
+    // ============================================
+    // Deselect No Allocation Filter
+    // ============================================
 
     await projectHealth.clearNoAllocationFilter();
 
     await page.waitForTimeout(2000);
 
+    console.log("No Allocation Filter Removed");
+    await projectHealth.clearNoAllocationFilter();
+
+    await page.waitForTimeout(2000);
+
+    console.log("No Allocation Filter Removed");
     // =======================
     // Back to Project
     // =======================
@@ -184,7 +268,7 @@ test('Health Page', async ({ page }) => {
     await projectHealth.applyProjectFilter();
 
     await page.waitForTimeout(3000);
-    
+
     //await page.pause();
 
     await projectHealth.openAddButton();
@@ -219,4 +303,6 @@ test('Health Page', async ({ page }) => {
     console.log("====================================");
     console.log("HEALTH PAGE TEST COMPLETED");
     console.log("====================================");
+
+    console.log("PAGE CLOSED");
 });

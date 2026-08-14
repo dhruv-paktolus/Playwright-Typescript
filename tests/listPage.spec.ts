@@ -9,9 +9,19 @@ import {
 } from "../utils/constants";
 import { validateColumnValue } from '../utils/csvValidation';
 import { captureScreenshot } from '../utils/screenshotUtils';
+import {
+    reportStep,
+    setReport
+} from '../utils/allureUtils';
 
 
 test('List Page', async ({ page }) => {
+
+    await setReport(
+        "BI Tool",
+        "Reports",
+        "List Page"
+    );
 
     console.log("====================================");
     console.log("LIST PAGE TEST STARTED");
@@ -20,12 +30,16 @@ test('List Page', async ({ page }) => {
     // Login
     const loginPage = new LoginPage(page);
 
-    await loginPage.navigate();
+    await reportStep("Login", async () => {
 
-    await loginPage.login(
-        process.env.EMAIL!,
-        process.env.PASSWORD!
-    );
+        await loginPage.navigate();
+
+        await loginPage.login(
+            process.env.EMAIL!,
+            process.env.PASSWORD!
+        );
+
+    });
 
     await page.waitForLoadState('networkidle');
 
@@ -35,7 +49,11 @@ test('List Page', async ({ page }) => {
     // Open List Page
     const projectList = new listPage(page);
 
-    await projectList.openProject();
+    await reportStep("Open List Page", async () => {
+
+        await projectList.openProject();
+
+    });
 
     await page.waitForTimeout(6000);
 
@@ -45,7 +63,11 @@ test('List Page', async ({ page }) => {
 
     await page.waitForTimeout(1000);
 
-    await projectList.selectClientFilter('BI Tool');
+    await reportStep("Select Client", async () => {
+
+        await projectList.selectClientFilter("BI Tool");
+
+    });
 
     console.log('Selecting Client Filter');
 
@@ -54,42 +76,66 @@ test('List Page', async ({ page }) => {
     //========================== Billing Type Hourly Project ==========================
 
 
-    await projectList.selectProjects('Other - PK BI Tool');
+    await reportStep("Select Project", async () => {
 
-    await projectList.selectBillingFilter('Hourly');
+        await projectList.selectProjects('Other - PK BI Tool');
 
-    await projectList.selectCSMFilter('Danyelle Ellett');
+    });
+
+    await reportStep("Select Billing Type", async () => {
+
+        await projectList.selectBillingFilter('Hourly');
+
+    });
+
+    await reportStep("Select CSM", async () => {
+
+        await projectList.selectCSMFilter('Danyelle Ellett');
+
+    });
 
     await page.waitForTimeout(3000);
 
     //await page.pause();
 
-    await projectList.openEdit();
+    await reportStep("Open Edit", async () => {
+
+        await projectList.openEdit();
+
+    });
+
+    //await page.pause();
 
     await page.waitForTimeout(3000);
 
-    // await projectList.selectProjectType('Consulting');
+    await projectList.selectProjectType('Consulting');
+    console.log("Project Type Done");
 
-    // await page.waitForTimeout(1000);
+    await projectList.selectIndustryType('Insurance');
+    console.log("Industry Done");
 
-    // await projectList.selectIndustryType('Insurance');
-
-    // await page.waitForTimeout(1000);
-
-    // await projectList.selectServiceLine('GEO');
+    await projectList.selectServiceLine('GEO');
+    console.log("Service Line Done");
 
     //await projectList.selectCSMFilter('Danyelle Ellett');
 
-    // await page.waitForTimeout(1000);
+    await page.waitForTimeout(1000);
 
-     await page.pause();
+    //await page.pause();
 
-    await projectList.selectTechStack('Android');
+    await reportStep("Select Tech Stack", async () => {
 
+        await projectList.selectTechStack("Android");
 
-    //await page.waitForTimeout(2000);
+        await page.waitForTimeout(2000);
 
-    // await projectList.addNotes("Automation testing by Playwright");
+        // await projectList.clickSave();
+
+    });
+
+    await page.waitForTimeout(2000);
+
+    await projectList.addNotes("Automation testing by Playwright");
 
     await page.waitForTimeout(2000);
 
@@ -206,7 +252,7 @@ test('List Page', async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
-    await projectList.selectTechStack(' MySQL');
+    await projectList.selectTechStack("MySQL");
 
     await page.waitForTimeout(2000);
 
@@ -215,14 +261,19 @@ test('List Page', async ({ page }) => {
     await page.waitForTimeout(3000);
 
     // Screenshot
-    await captureScreenshot(
-        page,
-        "listPage(Retainer Billing)"
-    );
+    await reportStep("Capture Screenshot", async () => {
+
+        await captureScreenshot(
+            page,
+            "listPage"
+        );
+
+    });
 
 
     console.log("====================================");
     console.log("LIST PAGE TEST COMPLETED");
     console.log("====================================");
 
+    // projectList.browserclose();
 });

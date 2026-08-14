@@ -3,26 +3,27 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-
   "scripts": {
     "test": "playwright test",
-    "allure": "allure serve allure-results",
-    "test:allure": "playwright test && allure serve allure-results"
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate ./allure-results --clean",
+    "allure:open": "allure open ./allure-report",
+    "allure": "allure generate ./allure-results --clean && allure open ./allure-report"
   },
-
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-
   "devDependencies": {
     "@playwright/test": "^1.61.0",
     "@types/node": "^25.9.4",
     "allure-commandline": "^2.43.0",
+    "allure-js-commons": "^3.10.2",
     "allure-playwright": "^3.10.2",
     "typescript": "^6.0.3"
   },
-
   "dependencies": {
     "csv-parser": "^3.2.1",
     "dotenv": "^17.4.2"

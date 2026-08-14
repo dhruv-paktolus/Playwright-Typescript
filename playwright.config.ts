@@ -12,6 +12,8 @@ export default defineConfig({
     ['html', { open: 'never' }],
     ['allure-playwright']
   ],
+  globalSetup: require.resolve('./global-setup'),
+  globalTeardown: require.resolve('./global-teardown'),
 
   use: {
     headless: false,

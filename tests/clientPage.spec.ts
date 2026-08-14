@@ -51,7 +51,7 @@ test('Client Page Test', async ({ page }) => {
     console.log("CLIENT PAGE TEST COMPLETED");
     console.log("====================================");
 
-    await page.pause();
+    //await page.pause();
 
 
 });

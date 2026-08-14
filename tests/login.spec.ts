@@ -1,17 +1,22 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
+import { reportStep } from '../utils/allureUtils';
 
 
 test('Valid Login', async ({ page }) => {
 
     const loginPage = new LoginPage(page);
 
-    await loginPage.navigate();
+    await reportStep("Login", async () => {
 
-    await loginPage.login(
-        process.env.EMAIL!,
-        process.env.PASSWORD!
-    );
+        await loginPage.navigate();
+
+        await loginPage.login(
+            process.env.EMAIL!,
+            process.env.PASSWORD!
+        );
+
+    });
 
     await expect(page).toHaveURL(/dashboard/);
 

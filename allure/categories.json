@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Automation Failure",
+    "matchedStatuses": ["failed"],
+    "messageRegex": "Timeout|locator|expect"
+  },
+  {
+    "name": "Application Bug",
+    "matchedStatuses": ["failed"]
+  }
+]

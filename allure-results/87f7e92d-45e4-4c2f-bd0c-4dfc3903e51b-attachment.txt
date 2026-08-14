@@ -1,0 +1,36 @@
+====================================
+DETAIL REPORT TEST STARTED
+====================================
+Opening URL: https://dev.clickup.paktolus.io/auth/login
+====================================
+Current URL : https://dev.clickup.paktolus.io/dashboard
+====================================
+Login Successful
+Current URL: https://dev.clickup.paktolus.io/dashboard
+Client Selected : BI Tool
+Selecting Client Filter
+Project Selected : Other - PK BI Tool
+Selecting Project Filter
+Billing Type Selected : Hourly
+CSM Selected : Danyelle Ellett
+CSV Downloaded : Project Detail Report_Jun 2026.csv
+[
+  'QB Project Name',
+  'Client Name',
+  'Project Name',
+  'Billing Type',
+  'CSM',
+  'Service Line',
+  'Tech Stack',
+  'Project Type',
+  'Industry Type',
+  'Actual Working Hrs',
+  'Total Allocated Hrs',
+  'Monthly Allocated Hrs',
+  'Adjusted FTE Hours',
+  '% Paid'
+]
+Screenshot Saved : C:\Users\DhruvJawkhedkar\Playwright-Typescript\screenshots\detailReport.png
+====================================
+DETAIL REPORT TEST COMPLETED
+====================================

@@ -86,6 +86,10 @@ export class detailReport extends BasePage {
         return await this.downloadCSV();
     }
 
+    // browserclose() {
+    //     this.page.context().browser()?.close();
+    // }
+
 }
 
 

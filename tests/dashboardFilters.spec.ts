@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
+test.setTimeout(220000);
 import { LoginPage } from '../pages/LoginPage';
 import { dashboardFilters } from '../pages/dashboardFilters';
-import path from 'path';
 import { readCSV } from '../utils/csvUtils';
 import {
     validateCSVNotEmpty,
@@ -10,24 +10,38 @@ import {
     validateColumnValue
 } from '../utils/csvValidation';
 import { captureScreenshot } from '../utils/screenshotUtils';
+import {
+    reportStep,
+    setReport
+} from "../utils/allureUtils";
 
 
 
 test('Username Filter', async ({ page }) => {
 
+    await setReport(
+        "BI Tool Automation",
+        "Dashboard Module",
+        "Dashboard Filters Validation"
+    );
+
     console.log('====================================');
-    console.log('TEST STARTED');
+    console.log('DASHBOARD TEST STARTED');
     console.log('====================================');
 
-    // Login
     const loginPage = new LoginPage(page);
 
-    await loginPage.navigate();
+    await reportStep("Login", async () => {
 
-    await loginPage.login(
-        process.env.EMAIL!,
-        process.env.PASSWORD!
-    );
+        await loginPage.navigate();
+
+        await loginPage.login(
+            process.env.EMAIL!,
+            process.env.PASSWORD!
+        );
+
+    });
+
 
     await expect(page).toHaveURL(/dashboard/);
 
@@ -41,7 +55,11 @@ test('Username Filter', async ({ page }) => {
     const dashboardPage = new dashboardFilters(page);
 
     // Date Filter
-    await dashboardPage.selectDateFilter();
+    await reportStep("Select Date Filter", async () => {
+
+        await dashboardPage.selectDateFilter();
+
+    });
 
     await dashboardPage.clearUserFilter();
 
@@ -49,20 +67,39 @@ test('Username Filter', async ({ page }) => {
 
     await page.waitForTimeout(2000);
 
-    await dashboardPage.selectUser('Dhruv Jawkhedkar');
+    await reportStep("Select User", async () => {
 
+        await dashboardPage.clearUserFilter();
+
+        await page.waitForTimeout(4000);
+
+        await dashboardPage.selectUser("Dhruv Jawkhedkar");
+        //await dashboardPage.selectUser("Shreekanth Chintamalla");
+
+    });
+
+    //console.log('Selected User : Shreekanth Chintamalla');
     console.log('Selected User : Dhruv Jawkhedkar');
 
     await page.waitForTimeout(3000);
 
-    await dashboardPage.selectclient('BI Tool');
+    await reportStep("Select Client", async () => {
+
+        await dashboardPage.selectclient("BI Tool");
+        //await dashboardPage.selectclient("BLCK Ops");
+
+    });
 
     console.log('Selecting Client Filter');
 
     await page.waitForTimeout(4000);
 
-    await dashboardPage.selectProjects('Other - PK BI Tool');
+    await reportStep("Select Project", async () => {
 
+        await dashboardPage.selectProjects("Other - PK BI Tool");
+        //await dashboardPage.selectProjects("Project- Chemometric Algorithm");
+
+    });
 
     console.log('Selecting Project Filter');
 
@@ -101,6 +138,7 @@ test('Username Filter', async ({ page }) => {
 
     // Data Validation
     validateColumnValue(hoursRows, "Name", "Dhruv Jawkhedkar");
+    //validateColumnValue(hoursRows, "Name", "Shreekanth Chintamalla");
 
     console.log(Object.keys(hoursRows[0]));
 
@@ -131,12 +169,14 @@ test('Username Filter', async ({ page }) => {
         timeEntriesRows,
         "Username",
         "Dhruv Jawkhedkar"
+        //"Shreekanth Chintamalla"
     );
 
     validateColumnValue(
         timeEntriesRows,
         "Project",
         "Other - PK BI Tool"
+        //"Project- Chemometric Algorithm"
     );
 
     validateColumnValue(
@@ -147,17 +187,22 @@ test('Username Filter', async ({ page }) => {
 
 
     // Screenshot
-    await captureScreenshot(
-        page,
-        "dashboardFilter"
-    );
+    await reportStep("Capture Screenshot", async () => {
+
+        await captureScreenshot(
+            page,
+            "dashboardFilter"
+        );
+
+    });
 
 
     console.log('Screenshot Captured');
     console.log('====================================');
-    console.log('TEST COMPLETED');
+    console.log('DASHBOARD TEST COMPLETED');
     console.log('====================================');
 
+    // dashboardPage.browserclose();
 });
 
 
