@@ -1,0 +1,15 @@
+====================================
+CLIENT PAGE TEST STARTED
+====================================
+Opening URL: https://dev.clickup.paktolus.io/auth/login
+====================================
+Current URL : https://dev.clickup.paktolus.io/dashboard
+====================================
+Login Successful
+Current URL: https://dev.clickup.paktolus.io/dashboard
+Client Selected : BI Tool
+Selecting Client Filter
+Screenshot Saved : C:\Users\DhruvJawkhedkar\Playwright-Typescript\screenshots\clientPage.png
+====================================
+CLIENT PAGE TEST COMPLETED
+====================================

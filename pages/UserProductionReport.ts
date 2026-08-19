@@ -38,7 +38,7 @@ export class UserProductionReport extends BasePage {
         await this.page.waitForTimeout(3000);
 
         await this.page.getByRole('button', {
-            name: 'June',
+            name: 'July',
             exact: true
         }).click();
 

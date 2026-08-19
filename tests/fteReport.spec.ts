@@ -81,8 +81,8 @@ test('FTE Report', async ({ page }) => {
         );
 
     });
-    console.log('Selected User : Dhruv Jawkhedkar');
-    //console.log('Selected User : Shreekanth Chintamalla');
+    //console.log('Selected User : Dhruv Jawkhedkar');
+    console.log('Selected User : Shreekanth Chintamalla');
 
     await page.waitForTimeout(3000);
 

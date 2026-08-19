@@ -20,6 +20,8 @@ export class detailReport extends BasePage {
 
         await this.page.waitForTimeout(6000);
 
+        await this.clearAllFilters();
+
     }
 
 
@@ -27,14 +29,14 @@ export class detailReport extends BasePage {
 
         await this.page.locator('#date').click();
 
-        // await this.page.getByRole('button',{
-        //     name: 'February',
-        //     exact: true
-        // }).click();
+        await this.page.getByRole('button',{
+            name: 'July',
+            exact: true
+        }).click();
 
         await this.page.waitForTimeout(3000);
 
-        await this.page.getByRole('button', { name: 'June', exact: true }).click();
+        await this.page.getByRole('button', { name: 'July', exact: true }).click();
 
         // Dropdown close
         await this.page.keyboard.press('Escape');

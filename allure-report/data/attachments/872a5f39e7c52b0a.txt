@@ -1,6 +1,0 @@
-Opening URL: https://dev.clickup.paktolus.io/auth/login
-====================================
-Current URL : https://dev.clickup.paktolus.io/dashboard
-====================================
-Login Successful
-Logout Successful

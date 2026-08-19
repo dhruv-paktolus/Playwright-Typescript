@@ -372,8 +372,6 @@ export class healthPage extends BasePage {
         await this.page.getByRole('button').first().click();
     }
 
-    // browserclose() {
-    //     this.page.context().browser()?.close();
-    // }
+    
 
 }

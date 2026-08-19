@@ -244,9 +244,7 @@ export class listPage extends BasePage {
 
     }
 
-    // browserclose() {
-    //     this.page.context().browser()?.close();
-    // }
+
 
 
 }

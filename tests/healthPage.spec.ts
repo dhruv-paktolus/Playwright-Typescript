@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-test.setTimeout(220000);
+test.setTimeout(210000);
 import { LoginPage } from "../pages/LoginPage";
 import { healthPage } from "../pages/healthPage";
 import { downloadAndValidateCSV } from '../utils/reportUtils';
@@ -303,6 +303,8 @@ test("Health Page", async ({ page }) => {
     console.log("====================================");
     console.log("HEALTH PAGE TEST COMPLETED");
     console.log("====================================");
+
+    await page.close();
 
     console.log("PAGE CLOSED");
 });

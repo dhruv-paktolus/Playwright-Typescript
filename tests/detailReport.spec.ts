@@ -166,6 +166,6 @@ test('Detail Report', async ({ page }) => {
     console.log("DETAIL REPORT TEST COMPLETED");
     console.log("====================================");
 
-    // detailReportPage.browserclose();
+    
 
 });
